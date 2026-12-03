@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { OPEN_DAY_CITY, OPEN_DAY_RSVP_HREF, nextOpenDay, openDayDate, openDayTime } from "@/lib/open-day";
-import { CONTACT_EMAIL, PRODUCTS } from "@/lib/products";
+import { CONTACT_EMAIL, LEAD_PRODUCTS, OTHER_PRODUCTS, isExternal } from "@/lib/products";
 
 // The Open Day band shows the next evening; rebuild hourly so a past one gives way.
 export const revalidate = 3600;
@@ -27,8 +27,6 @@ const principles = [
 
 export default function Home() {
   const nextOpen = nextOpenDay();
-  const live = PRODUCTS.filter((p) => p.status === "live").length;
-  const building = PRODUCTS.filter((p) => p.status !== "live").length;
   return (
     <>
       {/* Hero */}
@@ -40,18 +38,14 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70rem_40rem_at_20%_-10rem,rgba(255,255,255,0.16),transparent_60%),radial-gradient(50rem_30rem_at_100%_110%,rgba(0,0,0,0.25),transparent_60%)]"
         />
         <div className="mx-auto max-w-5xl px-6 py-24 sm:py-32">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-blue-50">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
-            {live} products live{building > 0 && ` · ${building === 1 ? "one" : building} in development`}
-          </p>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
             Honest software for taxes and money.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-blue-50/90">
             Gideon Solutions builds small, plain products that do one thing well:
-            e-file a return, keep a tax record, watch the household money, find a
-            trustworthy pair of hands. Prices stated up front. No upsells. A person
-            behind every one of them.
+            e-file a return, keep a tax record, pay the person who works in your
+            home. Prices stated up front. No upsells. A person behind every one of
+            them.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
@@ -116,10 +110,34 @@ export default function Home() {
             </p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {PRODUCTS.map((product, i) => (
-              // The first product is the flagship and takes the wide card.
-              <ProductCard key={product.key} product={product} featured={i === 0} />
+            {LEAD_PRODUCTS.map((product, i) => (
+              // The first product is the flagship and takes the wide card; the
+              // last is as wide, so the second row is full too.
+              <ProductCard key={product.key} product={product} featured={i === 0} wide={i === LEAD_PRODUCTS.length - 1} />
             ))}
+          </div>
+
+          <div id="other-projects" className="mt-16 scroll-mt-24">
+            <h2 className="text-xl font-semibold tracking-tight text-slate-900">Other projects</h2>
+            <ul className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+              {OTHER_PRODUCTS.map((p) => {
+                const external = isExternal(p);
+                return (
+                  <li key={p.key}>
+                    <a
+                      href={p.href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="font-semibold text-gideon-blue hover:underline"
+                    >
+                      {p.name}
+                      {external && <span className="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                    {p.status === "development" && <span className="text-sm text-slate-600"> · in development</span>}
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{p.tagline}</p>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </section>
