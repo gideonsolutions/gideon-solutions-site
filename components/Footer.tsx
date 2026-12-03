@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ADDRESS, CONTACT_EMAIL, CONTACT_NAME, LEGAL_ENTITY, PRODUCTS, isExternal } from "@/lib/products";
+import { ADDRESS, CONTACT_EMAIL, CONTACT_NAME, LEAD_PRODUCTS, LEGAL_ENTITY, isExternal } from "@/lib/products";
 
 export default function Footer() {
   return (
@@ -27,7 +27,7 @@ export default function Footer() {
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Products</h2>
             <ul className="mt-3 space-y-2 text-sm">
-              {PRODUCTS.map((p) => (
+              {LEAD_PRODUCTS.map((p) => (
                 <li key={p.key}>
                   <a
                     href={p.href}
@@ -44,6 +44,11 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/#other-projects" className="transition-colors hover:text-slate-900">
+                  Other projects
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -7,13 +7,23 @@ const CTA: Record<Product["status"], string> = {
   development: "Ask about it",
 };
 
-export default function ProductCard({ product, featured = false }: { product: Product; featured?: boolean }) {
+export default function ProductCard({
+  product,
+  featured = false,
+  wide = false,
+}: {
+  product: Product;
+  /** The flagship: two columns wide, with larger type. */
+  featured?: boolean;
+  /** Two columns wide, so a short last row has no empty cell. */
+  wide?: boolean;
+}) {
   const external = isExternal(product);
   return (
     <a
       href={product.href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm ring-1 ring-transparent transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${featured ? "lg:col-span-2 lg:p-9" : ""}`}
+      className={`group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm ring-1 ring-transparent transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${featured ? "lg:col-span-2 lg:p-9" : wide ? "lg:col-span-2" : ""}`}
     >
       <div className="mb-5 flex items-start justify-between gap-4">
         <span

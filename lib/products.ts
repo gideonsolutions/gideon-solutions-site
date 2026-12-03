@@ -26,6 +26,8 @@ export interface Product {
   /** The product's own site, or a path on this one while it has none. */
   href: string;
   status: ProductStatus;
+  /** True for the products the home page leads with; the rest are listed under Other projects. */
+  lead?: boolean;
   /** Tailwind classes for the card's accent (icon tile + hover ring). */
   accent: string;
 }
@@ -39,6 +41,7 @@ export const PRODUCTS: readonly Product[] = [
       "The individual return (Form 1040), the excise returns (Forms 2290, 720 and 8849), the employment-tax series (Forms 940–945) and more, e-filed straight to the IRS, with information returns on the way. Prices are stated before you start, every return is checked before you pay, and a person reviews what the software cannot.",
     href: "https://www.gideontax.com/",
     status: "live",
+    lead: true,
     accent: "bg-blue-600",
   },
   {
@@ -49,6 +52,7 @@ export const PRODUCTS: readonly Product[] = [
       "The Heavy Highway Vehicle Use Tax without the upsells: file Form 2290, get your stamped Schedule 1, renew next year in one click, and claim a Form 8849 refund when a truck is sold, destroyed, stolen or driven under the mileage limit.",
     href: "https://www.gideontruckertax.com/",
     status: "live",
+    lead: true,
     accent: "bg-amber-600",
   },
   {
@@ -59,6 +63,7 @@ export const PRODUCTS: readonly Product[] = [
       "Tax forms are temporary; your tax history shouldn't be. Keep retains, verifies and structures the facts, documents, relationships and carryforwards a return is built from, so each January starts from what is already known. Open in early access, and free for now.",
     href: "https://www.gideonkeep.com/",
     status: "live",
+    lead: true,
     accent: "bg-emerald-600",
   },
   {
@@ -99,6 +104,7 @@ export const PRODUCTS: readonly Product[] = [
       "For North Carolina families who employ a nanny, a caregiver or a housekeeper: every payday worked out with its pay stub, the unemployment reports each quarter, and the W-2 and Schedule H at year end. Your records never leave your browser. The check and the payday calculator are free, and the quarterly and year-end paperwork is available now, with one payment per household for each tax year.",
     href: "https://www.gideonhearth.com/",
     status: "live",
+    lead: true,
     accent: "bg-orange-700",
   },
   {
@@ -132,6 +138,12 @@ export const PRODUCTS: readonly Product[] = [
     accent: "bg-indigo-700",
   },
 ] as const;
+
+/** What the home page leads with, in order. */
+export const LEAD_PRODUCTS = PRODUCTS.filter((p) => p.lead);
+
+/** Everything else, listed under Other projects. */
+export const OTHER_PRODUCTS = PRODUCTS.filter((p) => !p.lead);
 
 /** Whether a product's link leaves this site (and so opens in a new tab). */
 export const isExternal = (p: Product) => /^https?:\/\//.test(p.href);
