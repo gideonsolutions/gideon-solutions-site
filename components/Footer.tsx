@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ADDRESS, CONTACT_EMAIL, CONTACT_NAME, LEAD_PRODUCTS, LEGAL_ENTITY, isExternal } from "@/lib/products";
 
@@ -22,6 +23,22 @@ export default function Footer() {
                 {CONTACT_EMAIL}
               </a>
             </address>
+            {/* A static copy of the chamber's member badge: its own widget would load a
+                third-party script into every page. */}
+            <a
+              href="https://www.minthillchamberofcommerce.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-3 text-sm transition-colors hover:text-slate-900"
+            >
+              <Image
+                src="/mint-hill-chamber-member.png"
+                alt="Mint Hill Chamber of Commerce logo"
+                width={56}
+                height={56}
+              />
+              <span>Member, Mint Hill Chamber of Commerce</span>
+            </a>
           </div>
 
           <div>
