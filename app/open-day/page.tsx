@@ -4,6 +4,7 @@ import { CONTACT_EMAIL } from "@/lib/products";
 import {
   OPEN_DAY_CITY,
   OPEN_DAY_RSVP_HREF,
+  OPEN_DAY_VENUE,
   nextOpenDay,
   openDayDate,
   openDayTime,
@@ -15,9 +16,11 @@ export const revalidate = 3600;
 
 export function generateMetadata(): Metadata {
   const next = nextOpenDay();
-  const when = next ? `${openDayDate(next)}, ${openDayTime(next)}, in ${OPEN_DAY_CITY}` : `monthly in ${OPEN_DAY_CITY}`;
+  const when = next
+    ? `${openDayDate(next)}, ${openDayTime(next)}, at ${OPEN_DAY_VENUE.name}, ${OPEN_DAY_VENUE.address}`
+    : `monthly in ${OPEN_DAY_CITY}`;
   const title = "Gideon Open Day";
-  const description = `Local small businesses and independent contractors: bring a problem from your work, and let's build the software for it together. Free. ${when}${next?.tentative ? " (date tentative)" : ""}.`;
+  const description = `Local small businesses, independent contractors and anyone with a tax question: bring a problem from your work, and let's build the software for it together, or ask an Enrolled Agent. Free. ${when}${next?.tentative ? " (date tentative)" : ""}.`;
   return {
     title,
     description,
@@ -55,7 +58,8 @@ export default function OpenDayPage() {
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-blue-50/90">
             One evening a month in {OPEN_DAY_CITY}, local small businesses and independent
             contractors are welcome to come by, talk through what slows their work down, and see
-            what software can do about it. It&rsquo;s free, and everyone is welcome.
+            what software can do about it. Bring a tax question too: Ian Joiner is an Enrolled
+            Agent, and tax preparation questions are welcome. It&rsquo;s free, and everyone is welcome.
           </p>
 
           <div className="mt-10 rounded-2xl border border-white/25 bg-white/10 p-6 sm:p-8">
@@ -63,8 +67,9 @@ export default function OpenDayPage() {
               <>
                 <p className="text-sm font-semibold uppercase tracking-wider text-blue-100">Next Open Day</p>
                 <p className="mt-2 text-2xl font-semibold">{openDayDate(next)}</p>
+                <p className="mt-1 text-lg text-blue-50">{openDayTime(next)}</p>
                 <p className="mt-1 text-lg text-blue-50">
-                  {openDayTime(next)} · {OPEN_DAY_CITY}
+                  {OPEN_DAY_VENUE.name}, {OPEN_DAY_VENUE.address}
                 </p>
                 {next.tentative && (
                   <p className="mt-4 text-base text-white">
@@ -72,9 +77,6 @@ export default function OpenDayPage() {
                     here, and by email to everyone who RSVPs.
                   </p>
                 )}
-                <p className="mt-2 text-base text-blue-50">
-                  The address goes to everyone who RSVPs.
-                </p>
               </>
             ) : (
               <p className="text-lg">
@@ -128,6 +130,10 @@ export default function OpenDayPage() {
               work, and you already do.
             </p>
             <p className="mt-4 leading-relaxed text-slate-600">
+              And anyone with a question about their taxes or their business&rsquo;s: Form 1040,
+              1099s, payroll returns, excise returns, an IRS letter. Ask Ian, an Enrolled Agent.
+            </p>
+            <p className="mt-4 leading-relaxed text-slate-600">
               We plan to hold an Open Day every month.
             </p>
           </div>
@@ -137,8 +143,13 @@ export default function OpenDayPage() {
               <li>The problem, in your own words, and an example of how you handle it today.</li>
               <li>A laptop if you have one. Not required.</li>
               <li>
+                A tax question, if you have one. General questions are best in a room; for your own
+                return, we can set up a time to talk privately.
+              </li>
+              <li>
                 <strong className="font-semibold text-slate-800">
-                  Please don&rsquo;t bring your customers&rsquo; personal or financial information.
+                  Please don&rsquo;t bring your customers&rsquo; personal or financial information, or
+                  tax documents with Social Security numbers on them.
                 </strong>{" "}
                 Made-up examples work just as well for an evening like this.
               </li>
@@ -152,7 +163,7 @@ export default function OpenDayPage() {
           <div>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Coming?</h2>
             <p className="mt-2 text-slate-600">
-              RSVP so we save you a seat and send you the address. Questions:{" "}
+              RSVP so we know how many to expect, or just come by. Questions:{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-gideon-blue hover:underline">
                 {CONTACT_EMAIL}
               </a>

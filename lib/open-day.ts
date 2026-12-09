@@ -17,12 +17,22 @@ export interface OpenDay {
   tentative: boolean;
 }
 
+// The first one moved from December 10 to January 14, 2027 (Ian, 2026-12-09): after
+// Christmas, New Year and Orthodox Christmas (January 7), on a Thursday evening, which
+// misses Wednesday-night church and the weekend.
 export const OPEN_DAYS: readonly OpenDay[] = [
-  { startsAt: "2026-12-10T18:00:00-05:00", endsAt: "2026-12-10T19:00:00-05:00", tentative: true },
+  { startsAt: "2027-01-14T18:00:00-05:00", endsAt: "2027-01-14T19:00:00-05:00", tentative: false },
 ];
 
-/** Where it is held. The street address goes to people who RSVP, not on the page. */
-export const OPEN_DAY_CITY = "Charlotte, NC";
+/** The town it is held in. */
+export const OPEN_DAY_CITY = "Mint Hill, NC";
+
+/**
+ * Where it is held: a public business, so its address is on the page for
+ * anyone to come by (the company's own address of record is a residence and
+ * is never printed).
+ */
+export const OPEN_DAY_VENUE = { name: "Minti", address: "4301 Morris Park Dr, Mint Hill, NC 28227" } as const;
 
 /** The contact form's "About" value for an RSVP, and the link that preselects it. */
 export const OPEN_DAY_TOPIC = "Gideon Open Day RSVP";
